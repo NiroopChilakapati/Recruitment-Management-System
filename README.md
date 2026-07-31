@@ -99,7 +99,7 @@ A full-stack **Recruitment Management System (RMS)** that streamlines the hiring
 ```
 Recruitment-Management/
 │
-├── recruitment-management-backend/
+├── recruitment-management-system/
 │
 └── recruitment-management-frontend/
 ```
@@ -190,23 +190,6 @@ http://localhost:5173
 
 ---
 
-## Screenshots
-
-Add screenshots of:
-
-- Home Page
-- Login
-- Register
-- Admin Dashboard
-- Recruiter Dashboard
-- Candidate Dashboard
-- Job Management
-- Candidate Profile
-- Interview Management
-- Offer Management
-
----
-
 ## Future Enhancements
 
 - Email Notifications
@@ -228,9 +211,6 @@ Add screenshots of:
 
 GitHub:
 https://github.com/NiroopChilakapati
-
-LinkedIn:
-(Add your LinkedIn URL)
 
 ---
 
