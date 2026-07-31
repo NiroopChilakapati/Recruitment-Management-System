@@ -99,7 +99,7 @@ A full-stack **Recruitment Management System (RMS)** that streamlines the hiring
 ```
 Recruitment-Management/
 │
-├── recruitment-management-system/
+├── recruitment-management-system/ (Backend)
 │
 └── recruitment-management-frontend/
 ```
@@ -108,17 +108,15 @@ Recruitment-Management/
 
 ## Database
 
-- PostgreSQL
+- MySQL
 
 Example configuration:
 
 ```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/recruitment_db
+spring.datasource.url=jdbc:mysql://localhost:5432/recruitment_db
 spring.datasource.username=your_username
 spring.datasource.password=your_password
 ```
-
----
 
 ### Backend
 
