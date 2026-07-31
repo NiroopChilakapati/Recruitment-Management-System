@@ -1,0 +1,77 @@
+.hero {
+  min-height: 85vh;
+
+  display: flex;
+
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 70px;
+
+  font-weight: 800;
+
+  color: #2563eb;
+}
+
+.hero p {
+  color: #64748b;
+
+  font-size: 22px;
+}
+
+.hero-btn {
+  margin-top: 30px;
+}
+
+.feature-card {
+  background: white;
+
+  border-radius: 15px;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+
+  padding: 35px;
+
+  text-align: center;
+
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+}
+
+.feature-icon {
+  font-size: 50px;
+
+  color: #2563eb;
+
+  margin-bottom: 20px;
+}
+
+.stats {
+  background: #2563eb;
+
+  color: white;
+
+  border-radius: 18px;
+
+  padding: 50px;
+}
+
+.stat-number {
+  font-size: 42px;
+
+  font-weight: 700;
+}
+
+.footer {
+  background: #1e293b;
+
+  color: white;
+
+  padding: 30px;
+
+  margin-top: 70px;
+}

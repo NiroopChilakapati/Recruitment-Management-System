@@ -1,0 +1,27 @@
+.table {
+  background: white;
+
+  border-radius: 14px;
+
+  overflow: hidden;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.table thead {
+  background: #2563eb;
+
+  color: white;
+}
+
+.table thead th {
+  border: none;
+}
+
+.table tbody tr {
+  transition: 0.2s;
+}
+
+.table tbody tr:hover {
+  background: #f1f5f9;
+}

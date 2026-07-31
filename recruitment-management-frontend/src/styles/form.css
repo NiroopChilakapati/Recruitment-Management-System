@@ -1,0 +1,47 @@
+.form-control {
+  border-radius: 10px;
+
+  min-height: 48px;
+}
+
+.form-control:focus {
+  border-color: #2563eb;
+
+  box-shadow: 0 0 0 0.15rem rgba(37, 99, 235, 0.2);
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+textarea.form-control {
+  min-height: 120px;
+}
+
+.input-group-text {
+  background: white;
+  border-right: none;
+}
+
+.input-group .form-control {
+  border-left: none;
+}
+
+.input-group .form-control:focus {
+  box-shadow: none;
+}
+
+.input-group:focus-within {
+  border-radius: 10px;
+  box-shadow: 0 0 0 0.15rem rgba(37, 99, 235, 0.2);
+}
+
+.input-group:focus-within .form-control,
+.input-group:focus-within .input-group-text {
+  border-color: var(--primary);
+}
+
+.card.shadow-lg {
+  border: none;
+  border-radius: 18px;
+}
