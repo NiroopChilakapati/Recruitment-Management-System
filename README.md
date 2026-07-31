@@ -121,7 +121,7 @@ spring.datasource.password=your_password
 ### Backend
 
 ```bash
-cd recruitment-management-backend
+cd recruitment-management-system
 ```
 
 Create
