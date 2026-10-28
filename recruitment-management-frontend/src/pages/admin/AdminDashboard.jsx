@@ -11,11 +11,9 @@ function AdminDashboard() {
         </p>
       </div>
 
-      {/* Summary Cards */}
-
       <div className="row mb-5">
         <div className="col-md-3 mb-4">
-          <div className="card text-center">
+          <div className="card text-center h-100">
             <div className="card-body">
               <i className="bi bi-buildings display-5 text-primary"></i>
               <h3 className="mt-3">Companies</h3>
@@ -25,7 +23,7 @@ function AdminDashboard() {
         </div>
 
         <div className="col-md-3 mb-4">
-          <div className="card text-center">
+          <div className="card text-center h-100">
             <div className="card-body">
               <i className="bi bi-briefcase-fill display-5 text-success"></i>
               <h3 className="mt-3">Jobs</h3>
@@ -35,7 +33,7 @@ function AdminDashboard() {
         </div>
 
         <div className="col-md-3 mb-4">
-          <div className="card text-center">
+          <div className="card text-center h-100">
             <div className="card-body">
               <i className="bi bi-people-fill display-5 text-warning"></i>
               <h3 className="mt-3">Candidates</h3>
@@ -45,7 +43,7 @@ function AdminDashboard() {
         </div>
 
         <div className="col-md-3 mb-4">
-          <div className="card text-center">
+          <div className="card text-center h-100">
             <div className="card-body">
               <i className="bi bi-file-earmark-text-fill display-5 text-danger"></i>
               <h3 className="mt-3">Applications</h3>
@@ -62,42 +60,42 @@ function AdminDashboard() {
           title="Companies"
           description="Add, update and manage companies."
           icon="bi-buildings"
-          to="/admin/companies"
+          to="/companies"
         />
 
         <DashboardCard
           title="Jobs"
           description="Create and manage job postings."
           icon="bi-briefcase-fill"
-          to="/admin/jobs"
+          to="/jobs"
         />
 
         <DashboardCard
           title="Candidates"
           description="Manage candidate profiles."
           icon="bi-people-fill"
-          to="/admin/candidates"
+          to="/candidate/my-profile"
         />
 
         <DashboardCard
           title="Applications"
           description="Track recruitment applications."
           icon="bi-file-earmark-text-fill"
-          to="/admin/applications"
+          to="/applications"
         />
 
         <DashboardCard
           title="Interviews"
           description="Schedule candidate interviews."
           icon="bi-camera-video-fill"
-          to="/admin/interviews"
+          to="/interviews"
         />
 
         <DashboardCard
           title="Offers"
           description="Manage candidate offers."
           icon="bi-gift-fill"
-          to="/admin/offers"
+          to="/offers"
         />
       </div>
     </div>

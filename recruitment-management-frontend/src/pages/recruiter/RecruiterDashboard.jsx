@@ -12,11 +12,9 @@ function RecruiterDashboard() {
         </p>
       </div>
 
-      {/* Summary Section */}
-
       <div className="row mb-5">
         <div className="col-md-3 mb-4">
-          <div className="card text-center">
+          <div className="card text-center h-100">
             <div className="card-body">
               <i className="bi bi-briefcase-fill display-5 text-primary"></i>
               <h3 className="mt-3">Jobs</h3>
@@ -26,7 +24,7 @@ function RecruiterDashboard() {
         </div>
 
         <div className="col-md-3 mb-4">
-          <div className="card text-center">
+          <div className="card text-center h-100">
             <div className="card-body">
               <i className="bi bi-file-earmark-text-fill display-5 text-success"></i>
               <h3 className="mt-3">Applications</h3>
@@ -36,7 +34,7 @@ function RecruiterDashboard() {
         </div>
 
         <div className="col-md-3 mb-4">
-          <div className="card text-center">
+          <div className="card text-center h-100">
             <div className="card-body">
               <i className="bi bi-camera-video-fill display-5 text-warning"></i>
               <h3 className="mt-3">Interviews</h3>
@@ -46,7 +44,7 @@ function RecruiterDashboard() {
         </div>
 
         <div className="col-md-3 mb-4">
-          <div className="card text-center">
+          <div className="card text-center h-100">
             <div className="card-body">
               <i className="bi bi-gift-fill display-5 text-danger"></i>
               <h3 className="mt-3">Offers</h3>
@@ -63,28 +61,28 @@ function RecruiterDashboard() {
           title="Jobs"
           description="Create, update and manage job postings."
           icon="bi-briefcase-fill"
-          to="/recruiter/jobs"
+          to="/jobs"
         />
 
         <DashboardCard
           title="Applications"
           description="Review and manage candidate applications."
           icon="bi-file-earmark-text-fill"
-          to="/recruiter/applications"
+          to="/applications"
         />
 
         <DashboardCard
           title="Interviews"
           description="Schedule and manage interviews."
           icon="bi-camera-video-fill"
-          to="/recruiter/interviews"
+          to="/interviews"
         />
 
         <DashboardCard
           title="Offers"
           description="Create and manage candidate offers."
           icon="bi-gift-fill"
-          to="/recruiter/offers"
+          to="/offers"
         />
       </div>
     </div>

@@ -1,24 +1,78 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap");
+
 :root {
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
+  /* Brand colors */
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --primary-light: #eef2ff;
+  --primary-hover: #3730a3;
 
-  --secondary: #1e293b;
+  --secondary: #111827;
+  --secondary-light: #1f2937;
 
-  --success: #10b981;
+  /* Status colors */
+  --success: #059669;
+  --success-light: #d1fae5;
 
-  --warning: #f59e0b;
+  --warning: #d97706;
+  --warning-light: #fef3c7;
 
-  --danger: #ef4444;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
 
-  --light: #f8fafc;
+  --info: #0284c7;
+  --info-light: #e0f2fe;
 
+  /* Neutral colors */
   --white: #ffffff;
+  --light: #f8fafc;
+  --background: #f5f7fb;
+  --surface: #ffffff;
+
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
 
   --gray: #64748b;
+  --text-primary: #111827;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
 
-  --border: #e2e8f0;
+  --border: #e5e7eb;
+  --border-light: #f1f5f9;
+  --border-focus: #818cf8;
 
-  --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  /* Typography */
+  --font-primary: "Inter", "Poppins", sans-serif;
+  --font-heading: "Inter", "Poppins", sans-serif;
 
+  /* Radius */
+  --radius-sm: 8px;
   --radius: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.1);
+  --shadow-primary: 0 8px 20px rgba(79, 70, 229, 0.2);
+
+  /* Layout */
+  --container-width: 1280px;
+  --navbar-height: 76px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition: 0.3s ease;
 }

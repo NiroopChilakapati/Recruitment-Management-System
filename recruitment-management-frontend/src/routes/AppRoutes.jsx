@@ -1,7 +1,8 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import MainLayout from "../layouts/MainLayout";
 import ProtectedRoute from "./ProtectedRoute";
+import useAuth from "../hooks/useAuth";
 
 import Home from "../pages/Home";
 import Login from "../pages/auth/Login";
@@ -34,15 +35,63 @@ import OfferList from "../pages/offer/OfferList";
 import MyProfile from "../pages/candidate/MyProfile";
 import EditProfile from "../pages/candidate/EditProfile";
 
+function PublicHomeRoute() {
+  const { isAuthenticated, role } = useAuth();
+
+  const dashboardPaths = {
+    ADMIN: "/admin",
+    RECRUITER: "/recruiter",
+    CANDIDATE: "/candidate",
+  };
+
+  if (isAuthenticated && dashboardPaths[role]) {
+    return <Navigate to={dashboardPaths[role]} replace />;
+  }
+
+  return <Home />;
+}
+
+function GuestOnlyRoute({ children }) {
+  const { isAuthenticated, role } = useAuth();
+
+  const dashboardPaths = {
+    ADMIN: "/admin",
+    RECRUITER: "/recruiter",
+    CANDIDATE: "/candidate",
+  };
+
+  if (isAuthenticated && dashboardPaths[role]) {
+    return <Navigate to={dashboardPaths[role]} replace />;
+  }
+
+  return children;
+}
+
 function AppRoutes() {
   return (
     <BrowserRouter>
       <MainLayout>
         <Routes>
-          {/* Public Routes */}
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          {/* Public routes */}
+          <Route path="/" element={<PublicHomeRoute />} />
+
+          <Route
+            path="/login"
+            element={
+              <GuestOnlyRoute>
+                <Login />
+              </GuestOnlyRoute>
+            }
+          />
+
+          <Route
+            path="/register"
+            element={
+              <GuestOnlyRoute>
+                <Register />
+              </GuestOnlyRoute>
+            }
+          />
 
           {/* Dashboards */}
           <Route
@@ -72,7 +121,7 @@ function AppRoutes() {
             }
           />
 
-          {/* Company */}
+          {/* Companies */}
           <Route
             path="/companies"
             element={
@@ -100,7 +149,7 @@ function AppRoutes() {
             }
           />
 
-          {/* Job */}
+          {/* Jobs */}
           <Route
             path="/jobs"
             element={
@@ -128,80 +177,30 @@ function AppRoutes() {
             }
           />
 
-          {/* Application */}
-          <Route
-            path="/applications"
-            element={
-              <ProtectedRoute allowedRoles={["ADMIN", "RECRUITER"]}>
-                <ApplicationList />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/applications/add"
-            element={
-              <ProtectedRoute allowedRoles={["ADMIN", "RECRUITER"]}>
-                {" "}
-                <AddApplication />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/applications/edit/:id"
-            element={
-              <ProtectedRoute allowedRoles={["ADMIN", "RECRUITER"]}>
-                {" "}
-                <EditApplication />
-              </ProtectedRoute>
-            }
-          />
-
-          {/* Interview */}
-          <Route
-            path="/interviews"
-            element={
-              <ProtectedRoute allowedRoles={["ADMIN", "RECRUITER"]}>
-                <InterviewList />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/interviews/add"
-            element={
-              <ProtectedRoute allowedRoles={["ADMIN", "RECRUITER"]}>
-                {" "}
-                <AddInterview />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/interviews/edit/:id"
-            element={
-              <ProtectedRoute allowedRoles={["ADMIN", "RECRUITER"]}>
-                {" "}
-                <EditInterview />
-              </ProtectedRoute>
-            }
-          />
-
-          {/* Offer */}
-          <Route
-            path="/offers"
-            element={
-              <ProtectedRoute allowedRoles={["ADMIN", "RECRUITER"]}>
-                <OfferList />
-              </ProtectedRoute>
-            }
-          />
           <Route
             path="/jobs/active"
             element={
               <ProtectedRoute allowedRoles={["CANDIDATE"]}>
                 <BrowseJobs />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/jobs/:jobId"
+            element={
+              <ProtectedRoute allowedRoles={["CANDIDATE"]}>
+                <JobDetails />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Applications */}
+          <Route
+            path="/applications"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN", "RECRUITER"]}>
+                <ApplicationList />
               </ProtectedRoute>
             }
           />
@@ -215,11 +214,49 @@ function AppRoutes() {
             }
           />
 
+          {/* Interviews */}
+          <Route
+            path="/interviews"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN", "RECRUITER"]}>
+                <InterviewList />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/interviews/add"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN", "RECRUITER"]}>
+                <AddInterview />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/interviews/edit/:id"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN", "RECRUITER"]}>
+                <EditInterview />
+              </ProtectedRoute>
+            }
+          />
+
           <Route
             path="/my-interviews"
             element={
               <ProtectedRoute allowedRoles={["CANDIDATE"]}>
                 <MyInterviews />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Offers */}
+          <Route
+            path="/offers"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN", "RECRUITER"]}>
+                <OfferList />
               </ProtectedRoute>
             }
           />
@@ -232,6 +269,8 @@ function AppRoutes() {
               </ProtectedRoute>
             }
           />
+
+          {/* Candidate profile */}
           <Route
             path="/candidate/my-profile"
             element={
@@ -249,14 +288,9 @@ function AppRoutes() {
               </ProtectedRoute>
             }
           />
-          <Route
-            path="/jobs/:jobId"
-            element={
-              <ProtectedRoute allowedRoles={["CANDIDATE"]}>
-                <JobDetails />
-              </ProtectedRoute>
-            }
-          />
+
+          {/* Unknown routes */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </MainLayout>
     </BrowserRouter>

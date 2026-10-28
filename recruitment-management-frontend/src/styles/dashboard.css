@@ -1,5 +1,12 @@
+/* ==============================
+   DASHBOARD LAYOUT
+============================== */
+
 .dashboard-container {
-  padding: 30px;
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 32px;
 }
 
 /* ==============================
@@ -7,94 +14,227 @@
 ============================== */
 
 .dashboard-card {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 30px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  transition: all 0.35s ease;
-  height: 100%;
+  position: relative;
   display: flex;
   flex-direction: column;
+  height: 100%;
+  padding: 28px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.dashboard-card::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), #8b5cf6);
+  content: "";
+  opacity: 0;
+  transition: opacity var(--transition);
 }
 
 .dashboard-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  transform: translateY(-5px);
+  border-color: #dbe3ff;
+  box-shadow: var(--shadow-lg);
 }
 
-.dashboard-icon {
-  width: 75px;
-  height: 75px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 34px;
-  margin-bottom: 22px;
-}
-
-.dashboard-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--secondary);
-  margin-bottom: 12px;
-}
-
-.dashboard-description {
-  color: var(--gray);
-  flex-grow: 1;
-  margin-bottom: 25px;
-  line-height: 1.6;
-}
-
-.dashboard-action {
-  font-weight: 600;
-  color: var(--primary);
-  transition: 0.3s;
-}
-
-.dashboard-card:hover .dashboard-action {
-  letter-spacing: 0.5px;
+.dashboard-card:hover::before {
+  opacity: 1;
 }
 
 /* ==============================
-   CARD
+   DASHBOARD ICON
+============================== */
+
+.dashboard-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 24px;
+  flex-shrink: 0;
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  border-radius: 17px;
+  background: linear-gradient(145deg, var(--primary-light), #f5f3ff);
+  color: var(--primary);
+  font-size: 27px;
+  transition:
+    transform var(--transition),
+    background var(--transition),
+    color var(--transition);
+}
+
+.dashboard-card:hover .dashboard-icon {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  color: var(--white);
+}
+
+/* ==============================
+   DASHBOARD TEXT
+============================== */
+
+.dashboard-title {
+  margin-bottom: 11px;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.dashboard-description {
+  flex-grow: 1;
+  margin-bottom: 24px;
+  color: var(--text-secondary);
+  font-size: 0.91rem;
+  line-height: 1.75;
+}
+
+/* ==============================
+   DASHBOARD ACTION
+============================== */
+
+.dashboard-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    color var(--transition-fast),
+    gap var(--transition-fast);
+}
+
+.dashboard-action:hover {
+  gap: 12px;
+  color: var(--primary-dark);
+}
+
+.dashboard-action i {
+  font-size: 1rem;
+}
+
+/* ==============================
+   GENERAL CONTENT CARDS
 ============================== */
 
 .card {
-  border: none;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.card:hover {
+  border-color: var(--gray-200);
   box-shadow: var(--shadow);
 }
 
+/* Keep content cards stable when hovered */
+.card:not(.dashboard-card):hover {
+  transform: none;
+}
+
+/* ==============================
+   CARD HEADER
+============================== */
+
 .card-header {
-  background: white;
-  border-bottom: 1px solid var(--border);
-  padding: 18px 24px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--surface);
 }
 
 .card-header h5 {
   margin: 0;
-  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* ==============================
+   CARD BODY
+============================== */
+
+.card-body {
+  padding: 24px;
 }
 
 /* ==============================
    RESPONSIVE
 ============================== */
 
-@media (max-width: 768px) {
+@media (max-width: 991.98px) {
   .dashboard-container {
-    padding: 20px;
+    padding: 26px;
   }
 
   .dashboard-card {
     padding: 24px;
   }
+}
+
+@media (max-width: 767.98px) {
+  .dashboard-container {
+    padding: 20px 16px;
+  }
+
+  .dashboard-card {
+    padding: 22px;
+    border-radius: var(--radius);
+  }
+
+  .dashboard-icon {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 19px;
+    border-radius: 14px;
+    font-size: 24px;
+  }
 
   .dashboard-title {
-    font-size: 20px;
+    font-size: 1.08rem;
+  }
+
+  .dashboard-description {
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+  }
+
+  .card-header {
+    padding: 16px 18px;
+  }
+
+  .card-body {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-card,
+  .dashboard-icon,
+  .dashboard-action,
+  .card {
+    transition: none;
   }
 }

@@ -1,47 +1,330 @@
-.form-control {
-  border-radius: 10px;
+/* ==============================
+   FORM LAYOUT
+============================== */
 
-  min-height: 48px;
-}
-
-.form-control:focus {
-  border-color: #2563eb;
-
-  box-shadow: 0 0 0 0.15rem rgba(37, 99, 235, 0.2);
+form {
+  width: 100%;
 }
 
 .form-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--gray-700);
+  font-size: 0.9rem;
   font-weight: 600;
+  line-height: 1.5;
 }
+
+.form-label .text-danger {
+  margin-left: 3px;
+}
+
+/* ==============================
+   INPUT FIELDS
+============================== */
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 15px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+  font-size: 0.92rem;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.form-control:hover:not(:disabled):not(:focus) {
+  border-color: var(--gray-300);
+}
+
+.form-control:focus {
+  border-color: var(--border-focus);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.11);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+  background: var(--gray-50);
+  color: var(--gray-500);
+  cursor: not-allowed;
+}
+
+.form-control[type="file"] {
+  padding: 8px 12px;
+}
+
+.form-control[type="file"]::file-selector-button {
+  margin: -3px 12px -3px -5px;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ==============================
+   SELECT FIELDS
+============================== */
+
+.form-select {
+  min-height: 48px;
+  padding: 12px 38px 12px 15px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  background-color: var(--white);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.form-select:hover:not(:disabled):not(:focus) {
+  border-color: var(--gray-300);
+}
+
+.form-select:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.11);
+}
+
+/* ==============================
+   TEXTAREA
+============================== */
 
 textarea.form-control {
   min-height: 120px;
+  padding: 13px 15px;
+  line-height: 1.65;
+  resize: vertical;
 }
 
-.input-group-text {
-  background: white;
+/* ==============================
+   INPUT GROUPS
+============================== */
+
+.input-group {
+  border-radius: var(--radius-sm);
+  transition: box-shadow var(--transition-fast);
+}
+
+.input-group > .input-group-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  padding: 10px 13px;
+  border: 1px solid var(--gray-200);
+  background: var(--gray-50);
+  color: var(--gray-500);
+  font-size: 0.95rem;
+}
+
+.input-group > .form-control {
+  min-width: 0;
+}
+
+.input-group > .input-group-text:first-child {
   border-right: none;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
 }
 
-.input-group .form-control {
+.input-group > .form-control:not(:first-child) {
   border-left: none;
+}
+
+.input-group > .form-control:first-child {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.input-group > .form-control:last-child {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.input-group > .input-group-text:last-child {
+  border-left: none;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.input-group:focus-within {
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.11);
+}
+
+.input-group:focus-within .form-control,
+.input-group:focus-within .input-group-text {
+  border-color: var(--border-focus);
 }
 
 .input-group .form-control:focus {
   box-shadow: none;
 }
 
-.input-group:focus-within {
-  border-radius: 10px;
-  box-shadow: 0 0 0 0.15rem rgba(37, 99, 235, 0.2);
+/* Password visibility buttons */
+
+.input-group .btn {
+  min-height: 48px;
+  border-color: var(--gray-200);
+  background: var(--white);
+  color: var(--gray-500);
 }
 
-.input-group:focus-within .form-control,
-.input-group:focus-within .input-group-text {
-  border-color: var(--primary);
+.input-group .btn:hover {
+  background: var(--gray-50);
+  color: var(--primary);
 }
+
+/* ==============================
+   CHECKBOXES AND RADIOS
+============================== */
+
+.form-check {
+  min-height: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-check-input {
+  width: 17px;
+  height: 17px;
+  margin-top: 0.2rem;
+  border-color: var(--gray-300);
+  cursor: pointer;
+}
+
+.form-check-input:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.form-check-label {
+  padding-left: 4px;
+  color: var(--gray-600);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+/* ==============================
+   VALIDATION STATES
+============================== */
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--danger);
+}
+
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.09);
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+  border-color: var(--success);
+}
+
+.invalid-feedback,
+.valid-feedback {
+  margin-top: 6px;
+  font-size: 0.82rem;
+}
+
+.invalid-feedback {
+  color: var(--danger);
+}
+
+.valid-feedback {
+  color: var(--success);
+}
+
+/* ==============================
+   FORM HELP TEXT
+============================== */
+
+.form-text {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+/* ==============================
+   AUTHENTICATION CARDS
+============================== */
 
 .card.shadow-lg {
-  border: none;
-  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--white);
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.card.shadow-lg .card-body {
+  padding: 36px;
+}
+
+/* ==============================
+   FORM ACTIONS
+============================== */
+
+form .btn {
+  min-height: 46px;
+}
+
+form .btn-primary {
+  font-weight: 700;
+}
+
+form .btn-primary:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.3);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 767.98px) {
+  .form-control,
+  .form-select {
+    min-height: 46px;
+    font-size: 0.9rem;
+  }
+
+  .card.shadow-lg {
+    border-radius: var(--radius-lg);
+  }
+
+  .card.shadow-lg .card-body {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .card.shadow-lg .card-body {
+    padding: 20px;
+  }
 }
