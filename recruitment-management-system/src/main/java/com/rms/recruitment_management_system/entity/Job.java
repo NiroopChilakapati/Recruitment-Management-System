@@ -39,7 +39,7 @@ public class Job {
     private String requiredSkills;
 
     @Column(name = "experience_required")
-    private Integer experienceRequired;
+    private String experienceRequired;
 
     @Column(name = "salary", precision = 12, scale = 2)
     private BigDecimal salary;
@@ -74,7 +74,7 @@ public class Job {
                String jobTitle,
                String jobDescription,
                String requiredSkills,
-               Integer experienceRequired,
+               String experienceRequired,
                BigDecimal salary,
                String location,
                JobType jobType,
@@ -143,11 +143,11 @@ public class Job {
         this.requiredSkills = requiredSkills;
     }
 
-    public Integer getExperienceRequired() {
+    public String getExperienceRequired() {
         return experienceRequired;
     }
 
-    public void setExperienceRequired(Integer experienceRequired) {
+    public void setExperienceRequired(String experienceRequired) {
         this.experienceRequired = experienceRequired;
     }
 

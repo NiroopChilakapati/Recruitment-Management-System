@@ -1,3 +1,4 @@
+
 package com.rms.recruitment_management_system.dto;
 
 import java.math.BigDecimal;
@@ -12,7 +13,7 @@ public class JobResponse {
     private String jobTitle;
     private String jobDescription;
     private String requiredSkills;
-    private Integer experienceRequired;
+    private String experienceRequired;
     private BigDecimal salary;
     private String location;
     private JobType jobType;
@@ -27,7 +28,7 @@ public class JobResponse {
     }
 
     public JobResponse(Long jobId, String jobTitle, String jobDescription,
-            String requiredSkills, Integer experienceRequired,
+            String requiredSkills, String experienceRequired,
             BigDecimal salary, String location, JobType jobType,
             Integer vacancies, LocalDate applicationDeadline,
             Boolean active, LocalDateTime createdAt,
@@ -81,11 +82,11 @@ public class JobResponse {
         this.requiredSkills = requiredSkills;
     }
 
-    public Integer getExperienceRequired() {
+    public String getExperienceRequired() {
         return experienceRequired;
     }
 
-    public void setExperienceRequired(Integer experienceRequired) {
+    public void setExperienceRequired(String experienceRequired) {
         this.experienceRequired = experienceRequired;
     }
 
@@ -160,5 +161,4 @@ public class JobResponse {
     public void setCompanyName(String companyName) {
         this.companyName = companyName;
     }
-
 }

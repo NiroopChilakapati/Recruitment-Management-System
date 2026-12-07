@@ -31,6 +31,7 @@ function AddInterview() {
       }));
     }
   }, [location.state]);
+
   const loadApplications = async () => {
     try {
       setLoading(true);
@@ -39,12 +40,13 @@ function AddInterview() {
 
       setApplications(Array.isArray(data) ? data : []);
     } catch (error) {
-      console.error(error);
+      console.error("Error loading applications:", error);
       alert("Failed to load applications.");
     } finally {
       setLoading(false);
     }
   };
+
   const handleChange = (e) => {
     setFormData((prev) => ({
       ...prev,
@@ -72,19 +74,28 @@ function AddInterview() {
 
       alert("Interview scheduled successfully.");
 
-      navigate("/admin/interviews");
+      // Redirect to the existing admin/recruiter interview listing route
+      navigate("/interviews", { replace: true });
     } catch (error) {
-      console.error(error);
-      alert("Failed to schedule interview.");
+      console.error("Error scheduling interview:", error);
+
+      const errorMessage =
+        error.response?.data?.message || "Failed to schedule interview.";
+
+      alert(errorMessage);
     } finally {
       setSaving(false);
     }
   };
 
+  // Loading state
   if (loading) {
     return (
       <div className="container py-5 text-center">
-        <div className="spinner-border text-primary"></div>
+        <div className="spinner-border text-primary" role="status">
+          <span className="visually-hidden">Loading applications...</span>
+        </div>
+
         <h5 className="mt-3">Loading Applications...</h5>
       </div>
     );
@@ -100,6 +111,7 @@ function AddInterview() {
         <div className="card-body">
           <form onSubmit={handleSubmit}>
             <div className="row">
+              {/* Application selection */}
               <div className="col-md-6 mb-3">
                 <label className="form-label">Application</label>
 
@@ -123,6 +135,7 @@ function AddInterview() {
                 </select>
               </div>
 
+              {/* Interview date */}
               <div className="col-md-6 mb-3">
                 <label className="form-label">Interview Date</label>
 
@@ -136,6 +149,7 @@ function AddInterview() {
                 />
               </div>
 
+              {/* Interviewer name */}
               <div className="col-md-6 mb-3">
                 <label className="form-label">Interviewer Name</label>
 
@@ -149,6 +163,7 @@ function AddInterview() {
                 />
               </div>
 
+              {/* Meeting link */}
               <div className="col-md-6 mb-3">
                 <label className="form-label">Meeting Link</label>
 
@@ -161,6 +176,7 @@ function AddInterview() {
                 />
               </div>
 
+              {/* Remarks */}
               <div className="col-12 mb-4">
                 <label className="form-label">Remarks</label>
 
@@ -174,6 +190,7 @@ function AddInterview() {
               </div>
             </div>
 
+            {/* Form actions */}
             <div className="d-flex gap-2">
               <button
                 type="submit"

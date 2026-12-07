@@ -1,78 +1,108 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800&display=swap");
 
 :root {
-  /* Brand colors */
-  --primary: #4f46e5;
-  --primary-dark: #4338ca;
-  --primary-light: #eef2ff;
-  --primary-hover: #3730a3;
+  /* =========================================
+     BRAND COLORS — FOREST GREEN
+  ========================================= */
 
-  --secondary: #111827;
-  --secondary-light: #1f2937;
+  --primary: #354f40;
+  --primary-dark: #263e31;
+  --primary-light: #edf1eb;
+  --primary-hover: #426653;
 
-  /* Status colors */
-  --success: #059669;
-  --success-light: #d1fae5;
+  --secondary: #20251f;
+  --secondary-light: #30382f;
 
-  --warning: #d97706;
-  --warning-light: #fef3c7;
+  /* =========================================
+     STATUS COLORS
+  ========================================= */
 
-  --danger: #dc2626;
-  --danger-light: #fee2e2;
+  --success: #477653;
+  --success-light: #edf4ed;
 
-  --info: #0284c7;
-  --info-light: #e0f2fe;
+  --warning: #a87932;
+  --warning-light: #f8f1e5;
 
-  /* Neutral colors */
+  --danger: #b84b46;
+  --danger-light: #f8edeb;
+
+  --info: #647b83;
+  --info-light: #edf2f3;
+
+  /* =========================================
+     NEUTRAL COLORS — WARM PALETTE
+  ========================================= */
+
   --white: #ffffff;
-  --light: #f8fafc;
-  --background: #f5f7fb;
+  --light: #f7f6f1;
+  --background: #f7f6f1;
   --surface: #ffffff;
 
-  --gray-50: #f9fafb;
-  --gray-100: #f3f4f6;
-  --gray-200: #e5e7eb;
-  --gray-300: #d1d5db;
-  --gray-400: #9ca3af;
-  --gray-500: #6b7280;
-  --gray-600: #4b5563;
-  --gray-700: #374151;
-  --gray-800: #1f2937;
-  --gray-900: #111827;
+  --gray-50: #fafaf7;
+  --gray-100: #f3f3ee;
+  --gray-200: #e7e7df;
+  --gray-300: #d5d7ce;
+  --gray-400: #a5a99e;
+  --gray-500: #858b80;
+  --gray-600: #687065;
+  --gray-700: #4d554b;
+  --gray-800: #30382f;
+  --gray-900: #20251f;
 
-  --gray: #64748b;
-  --text-primary: #111827;
-  --text-secondary: #64748b;
-  --text-muted: #94a3b8;
+  --gray: #73796f;
 
-  --border: #e5e7eb;
-  --border-light: #f1f5f9;
-  --border-focus: #818cf8;
+  --text-primary: #20251f;
+  --text-secondary: #687065;
+  --text-muted: #969a90;
 
-  /* Typography */
-  --font-primary: "Inter", "Poppins", sans-serif;
-  --font-heading: "Inter", "Poppins", sans-serif;
+  /* =========================================
+     BORDERS AND FOCUS
+  ========================================= */
 
-  /* Radius */
-  --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --border: #e4e5dc;
+  --border-light: #eeefe9;
+  --border-focus: #78927c;
+
+  /* =========================================
+     TYPOGRAPHY
+  ========================================= */
+
+  --font-primary: "Inter", sans-serif;
+  --font-heading: "Inter", sans-serif;
+
+  /* =========================================
+     BORDER RADIUS
+  ========================================= */
+
+  --radius-sm: 5px;
+  --radius: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
   --radius-full: 999px;
 
-  /* Shadows */
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.1);
-  --shadow-primary: 0 8px 20px rgba(79, 70, 229, 0.2);
+  /* =========================================
+     SHADOWS — SUBTLE AND PROFESSIONAL
+  ========================================= */
 
-  /* Layout */
+  --shadow-xs: 0 1px 2px rgba(32, 37, 31, 0.035);
+  --shadow-sm: 0 2px 6px rgba(32, 37, 31, 0.045);
+  --shadow: 0 4px 12px rgba(32, 37, 31, 0.055);
+  --shadow-md: 0 8px 22px rgba(32, 37, 31, 0.065);
+  --shadow-lg: 0 14px 32px rgba(32, 37, 31, 0.08);
+
+  --shadow-primary: 0 4px 12px rgba(53, 79, 64, 0.14);
+
+  /* =========================================
+     LAYOUT
+  ========================================= */
+
   --container-width: 1280px;
-  --navbar-height: 76px;
+  --navbar-height: 74px;
 
-  /* Transitions */
-  --transition-fast: 0.2s ease;
-  --transition: 0.3s ease;
+  /* =========================================
+     TRANSITIONS
+  ========================================= */
+
+  --transition-fast: 0.18s ease;
+  --transition: 0.25s ease;
 }

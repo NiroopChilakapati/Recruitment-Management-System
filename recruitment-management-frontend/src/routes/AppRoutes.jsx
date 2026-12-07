@@ -1,99 +1,107 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
-import MainLayout from "../layouts/MainLayout";
 import ProtectedRoute from "./ProtectedRoute";
-import useAuth from "../hooks/useAuth";
+import MainLayout from "../layouts/MainLayout";
 
+// ======================================================
+// PUBLIC PAGES
+// ======================================================
 import Home from "../pages/Home";
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 
+// ======================================================
+// DASHBOARD PAGES
+// ======================================================
 import AdminDashboard from "../pages/admin/AdminDashboard";
 import RecruiterDashboard from "../pages/recruiter/RecruiterDashboard";
 import CandidateDashboard from "../pages/candidate/CandidateDashboard";
 
+// ======================================================
+// ADMIN PAGES
+// ======================================================
+// Connected to: src/pages/admin/ManageCandidates.jsx
+import ManageCandidates from "../pages/admin/ManageCandidates";
+
+// ======================================================
+// COMPANY PAGES
+// ======================================================
 import CompanyList from "../pages/company/CompanyList";
 import AddCompany from "../pages/company/AddCompany";
 import EditCompany from "../pages/company/EditCompany";
 
+// ======================================================
+// ADMIN / RECRUITER JOB PAGES
+// ======================================================
 import JobList from "../pages/job/JobList";
 import AddJob from "../pages/job/AddJob";
 import EditJob from "../pages/job/EditJob";
 
+// ======================================================
+// ADMIN / RECRUITER APPLICATION PAGES
+// ======================================================
 import ApplicationList from "../pages/application/ApplicationList";
+
+// ======================================================
+// ADMIN / RECRUITER INTERVIEW PAGES
+// ======================================================
 import InterviewList from "../pages/interview/InterviewList";
 import AddInterview from "../pages/interview/AddInterview";
 import EditInterview from "../pages/interview/EditInterview";
 
+// ======================================================
+// ADMIN / RECRUITER OFFER PAGES
+// ======================================================
+import OfferList from "../pages/offer/OfferList";
+
+// ======================================================
+// CANDIDATE PAGES
+// ======================================================
+// Connected to: src/pages/candidate/BrowseJobs.jsx
 import BrowseJobs from "../pages/candidate/BrowseJobs";
-import MyApplications from "../pages/candidate/MyApplications";
-import MyInterviews from "../pages/candidate/MyInterviews";
-import MyOffers from "../pages/candidate/MyOffers";
+
+// Connected to: src/pages/candidate/JobDetails.jsx
 import JobDetails from "../pages/candidate/JobDetails";
 
-import OfferList from "../pages/offer/OfferList";
+// Connected to: src/pages/candidate/MyApplications.jsx
+import MyApplications from "../pages/candidate/MyApplications";
+
+// Connected to: src/pages/candidate/MyInterviews.jsx
+import MyInterviews from "../pages/candidate/MyInterviews";
+
+// Connected to: src/pages/candidate/MyOffers.jsx
+import MyOffers from "../pages/candidate/MyOffers";
+
+// Connected to: src/pages/candidate/MyProfile.jsx
 import MyProfile from "../pages/candidate/MyProfile";
+
+// Connected to: src/pages/candidate/EditProfile.jsx
 import EditProfile from "../pages/candidate/EditProfile";
-
-function PublicHomeRoute() {
-  const { isAuthenticated, role } = useAuth();
-
-  const dashboardPaths = {
-    ADMIN: "/admin",
-    RECRUITER: "/recruiter",
-    CANDIDATE: "/candidate",
-  };
-
-  if (isAuthenticated && dashboardPaths[role]) {
-    return <Navigate to={dashboardPaths[role]} replace />;
-  }
-
-  return <Home />;
-}
-
-function GuestOnlyRoute({ children }) {
-  const { isAuthenticated, role } = useAuth();
-
-  const dashboardPaths = {
-    ADMIN: "/admin",
-    RECRUITER: "/recruiter",
-    CANDIDATE: "/candidate",
-  };
-
-  if (isAuthenticated && dashboardPaths[role]) {
-    return <Navigate to={dashboardPaths[role]} replace />;
-  }
-
-  return children;
-}
 
 function AppRoutes() {
   return (
     <BrowserRouter>
-      <MainLayout>
-        <Routes>
-          {/* Public routes */}
-          <Route path="/" element={<PublicHomeRoute />} />
+      <Routes>
+        {/* Common layout: Navbar + page content through Outlet */}
+        <Route element={<MainLayout />}>
+          {/* ==================================================
+              PUBLIC ROUTES
+          ================================================== */}
 
-          <Route
-            path="/login"
-            element={
-              <GuestOnlyRoute>
-                <Login />
-              </GuestOnlyRoute>
-            }
-          />
+          {/* Home page: src/pages/Home.jsx */}
+          <Route path="/" element={<Home />} />
 
-          <Route
-            path="/register"
-            element={
-              <GuestOnlyRoute>
-                <Register />
-              </GuestOnlyRoute>
-            }
-          />
+          {/* Login page: src/pages/auth/Login.jsx */}
+          <Route path="/login" element={<Login />} />
 
-          {/* Dashboards */}
+          {/* Registration page: src/pages/auth/Register.jsx */}
+          <Route path="/register" element={<Register />} />
+
+          {/* ==================================================
+              DASHBOARD ROUTES
+          ================================================== */}
+
+          {/* Admin dashboard: src/pages/admin/AdminDashboard.jsx */}
           <Route
             path="/admin"
             element={
@@ -103,6 +111,7 @@ function AppRoutes() {
             }
           />
 
+          {/* Recruiter dashboard: src/pages/recruiter/RecruiterDashboard.jsx */}
           <Route
             path="/recruiter"
             element={
@@ -112,6 +121,7 @@ function AppRoutes() {
             }
           />
 
+          {/* Candidate dashboard: src/pages/candidate/CandidateDashboard.jsx */}
           <Route
             path="/candidate"
             element={
@@ -121,7 +131,25 @@ function AppRoutes() {
             }
           />
 
-          {/* Companies */}
+          {/* ==================================================
+              ADMIN CANDIDATE MANAGEMENT
+          ================================================== */}
+
+          {/* Candidate management: src/pages/admin/ManageCandidates.jsx */}
+          <Route
+            path="/admin/candidates"
+            element={
+              <ProtectedRoute allowedRoles={["ADMIN"]}>
+                <ManageCandidates />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* ==================================================
+              COMPANY ROUTES
+          ================================================== */}
+
+          {/* Company listing: src/pages/company/CompanyList.jsx */}
           <Route
             path="/companies"
             element={
@@ -131,6 +159,7 @@ function AppRoutes() {
             }
           />
 
+          {/* Add company: src/pages/company/AddCompany.jsx */}
           <Route
             path="/companies/add"
             element={
@@ -140,6 +169,7 @@ function AppRoutes() {
             }
           />
 
+          {/* Edit company: src/pages/company/EditCompany.jsx */}
           <Route
             path="/companies/edit/:id"
             element={
@@ -149,7 +179,11 @@ function AppRoutes() {
             }
           />
 
-          {/* Jobs */}
+          {/* ==================================================
+              ADMIN / RECRUITER JOB ROUTES
+          ================================================== */}
+
+          {/* Job listing: src/pages/job/JobList.jsx */}
           <Route
             path="/jobs"
             element={
@@ -159,6 +193,7 @@ function AppRoutes() {
             }
           />
 
+          {/* Add job: src/pages/job/AddJob.jsx */}
           <Route
             path="/jobs/add"
             element={
@@ -168,6 +203,7 @@ function AppRoutes() {
             }
           />
 
+          {/* Edit job: src/pages/job/EditJob.jsx */}
           <Route
             path="/jobs/edit/:id"
             element={
@@ -177,6 +213,11 @@ function AppRoutes() {
             }
           />
 
+          {/* ==================================================
+              CANDIDATE JOB ROUTES
+          ================================================== */}
+
+          {/* Browse active jobs: src/pages/candidate/BrowseJobs.jsx */}
           <Route
             path="/jobs/active"
             element={
@@ -186,6 +227,7 @@ function AppRoutes() {
             }
           />
 
+          {/* View job details: src/pages/candidate/JobDetails.jsx */}
           <Route
             path="/jobs/:jobId"
             element={
@@ -195,7 +237,11 @@ function AppRoutes() {
             }
           />
 
-          {/* Applications */}
+          {/* ==================================================
+              ADMIN / RECRUITER APPLICATION ROUTES
+          ================================================== */}
+
+          {/* All applications: src/pages/application/ApplicationList.jsx */}
           <Route
             path="/applications"
             element={
@@ -205,6 +251,11 @@ function AppRoutes() {
             }
           />
 
+          {/* ==================================================
+              CANDIDATE APPLICATION ROUTES
+          ================================================== */}
+
+          {/* My applications: src/pages/candidate/MyApplications.jsx */}
           <Route
             path="/my-applications"
             element={
@@ -214,7 +265,11 @@ function AppRoutes() {
             }
           />
 
-          {/* Interviews */}
+          {/* ==================================================
+              ADMIN / RECRUITER INTERVIEW ROUTES
+          ================================================== */}
+
+          {/* Interview listing: src/pages/interview/InterviewList.jsx */}
           <Route
             path="/interviews"
             element={
@@ -224,6 +279,7 @@ function AppRoutes() {
             }
           />
 
+          {/* Add interview: src/pages/interview/AddInterview.jsx */}
           <Route
             path="/interviews/add"
             element={
@@ -233,6 +289,7 @@ function AppRoutes() {
             }
           />
 
+          {/* Edit interview: src/pages/interview/EditInterview.jsx */}
           <Route
             path="/interviews/edit/:id"
             element={
@@ -242,6 +299,11 @@ function AppRoutes() {
             }
           />
 
+          {/* ==================================================
+              CANDIDATE INTERVIEW ROUTES
+          ================================================== */}
+
+          {/* My interviews: src/pages/candidate/MyInterviews.jsx */}
           <Route
             path="/my-interviews"
             element={
@@ -251,7 +313,11 @@ function AppRoutes() {
             }
           />
 
-          {/* Offers */}
+          {/* ==================================================
+              ADMIN / RECRUITER OFFER ROUTES
+          ================================================== */}
+
+          {/* Offer listing: src/pages/offer/OfferList.jsx */}
           <Route
             path="/offers"
             element={
@@ -261,6 +327,11 @@ function AppRoutes() {
             }
           />
 
+          {/* ==================================================
+              CANDIDATE OFFER ROUTES
+          ================================================== */}
+
+          {/* My offers: src/pages/candidate/MyOffers.jsx */}
           <Route
             path="/my-offers"
             element={
@@ -270,7 +341,11 @@ function AppRoutes() {
             }
           />
 
-          {/* Candidate profile */}
+          {/* ==================================================
+              CANDIDATE PROFILE ROUTES
+          ================================================== */}
+
+          {/* View profile: src/pages/candidate/MyProfile.jsx */}
           <Route
             path="/candidate/my-profile"
             element={
@@ -280,6 +355,7 @@ function AppRoutes() {
             }
           />
 
+          {/* Edit profile: src/pages/candidate/EditProfile.jsx */}
           <Route
             path="/candidate/edit-profile"
             element={
@@ -289,10 +365,14 @@ function AppRoutes() {
             }
           />
 
-          {/* Unknown routes */}
+          {/* ==================================================
+              FALLBACK ROUTE
+          ================================================== */}
+
+          {/* Redirect unknown URLs to Home */}
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </MainLayout>
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }

@@ -7,6 +7,7 @@ const axiosInstance = axios.create({
   },
 });
 
+// Attach JWT token to every API request
 axiosInstance.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("token");
@@ -20,14 +21,23 @@ axiosInstance.interceptors.request.use(
   (error) => Promise.reject(error),
 );
 
+// Handle API responses
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem("token");
-      localStorage.removeItem("role");
+      const requestUrl = error.config?.url || "";
 
-      window.location.href = "/login";
+      // Login and registration should not trigger redirects
+      if (
+        !requestUrl.includes("/auth/login") &&
+        !requestUrl.includes("/auth/register")
+      ) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("role");
+
+        window.location.href = "/login";
+      }
     }
 
     return Promise.reject(error);

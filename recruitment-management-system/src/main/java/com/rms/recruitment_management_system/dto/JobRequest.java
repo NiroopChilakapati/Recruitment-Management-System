@@ -1,3 +1,4 @@
+
 package com.rms.recruitment_management_system.dto;
 
 import java.math.BigDecimal;
@@ -10,7 +11,6 @@ import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 public class JobRequest {
@@ -26,8 +26,8 @@ public class JobRequest {
     @Size(max = 1000, message = "Required skills must not exceed 1000 characters")
     private String requiredSkills;
 
-    @Positive(message = "Experience must be greater than 0")
-    private Integer experienceRequired;
+    @Size(max = 50, message = "Experience must not exceed 50 characters")
+    private String experienceRequired;
 
     @DecimalMin(value = "0.0", inclusive = true, message = "Salary cannot be negative")
     private BigDecimal salary;
@@ -78,11 +78,11 @@ public class JobRequest {
         this.requiredSkills = requiredSkills;
     }
 
-    public Integer getExperienceRequired() {
+    public String getExperienceRequired() {
         return experienceRequired;
     }
 
-    public void setExperienceRequired(Integer experienceRequired) {
+    public void setExperienceRequired(String experienceRequired) {
         this.experienceRequired = experienceRequired;
     }
 
@@ -141,5 +141,4 @@ public class JobRequest {
     public void setCompanyId(Long companyId) {
         this.companyId = companyId;
     }
-
 }

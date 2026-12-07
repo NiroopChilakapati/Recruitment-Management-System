@@ -8,9 +8,9 @@ form {
 
 .form-label {
   display: inline-block;
-  margin-bottom: 8px;
-  color: var(--gray-700);
-  font-size: 0.9rem;
+  margin-bottom: 7px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.5;
 }
@@ -25,14 +25,14 @@ form {
 
 .form-control {
   width: 100%;
-  min-height: 48px;
-  padding: 12px 15px;
-  border: 1px solid var(--gray-200);
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--white);
+  background: var(--surface);
   color: var(--text-primary);
   font-family: var(--font-primary);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   transition:
     border-color var(--transition-fast),
     box-shadow var(--transition-fast),
@@ -49,9 +49,9 @@ form {
 }
 
 .form-control:focus {
-  border-color: var(--border-focus);
-  background: var(--white);
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.11);
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(53, 79, 64, 0.12);
   color: var(--text-primary);
   outline: none;
 }
@@ -64,16 +64,17 @@ form {
 }
 
 .form-control[type="file"] {
-  padding: 8px 12px;
+  padding: 7px 11px;
 }
 
 .form-control[type="file"]::file-selector-button {
-  margin: -3px 12px -3px -5px;
-  padding: 7px 12px;
+  margin: -2px 12px -2px -4px;
+  padding: 7px 11px;
   border: none;
-  border-radius: 6px;
+  border-radius: 5px;
   background: var(--primary-light);
   color: var(--primary);
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -83,13 +84,13 @@ form {
 ============================== */
 
 .form-select {
-  min-height: 48px;
-  padding: 12px 38px 12px 15px;
-  border: 1px solid var(--gray-200);
+  min-height: 46px;
+  padding: 11px 38px 11px 14px;
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background-color: var(--white);
+  background-color: var(--surface);
   color: var(--text-primary);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   cursor: pointer;
   transition:
     border-color var(--transition-fast),
@@ -101,8 +102,8 @@ form {
 }
 
 .form-select:focus {
-  border-color: var(--border-focus);
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.11);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(53, 79, 64, 0.12);
 }
 
 /* ==============================
@@ -110,8 +111,8 @@ form {
 ============================== */
 
 textarea.form-control {
-  min-height: 120px;
-  padding: 13px 15px;
+  min-height: 116px;
+  padding: 12px 14px;
   line-height: 1.65;
   resize: vertical;
 }
@@ -129,12 +130,12 @@ textarea.form-control {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 46px;
-  padding: 10px 13px;
-  border: 1px solid var(--gray-200);
-  background: var(--gray-50);
-  color: var(--gray-500);
-  font-size: 0.95rem;
+  min-width: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background: #f3f4ef;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
 }
 
 .input-group > .form-control {
@@ -164,12 +165,12 @@ textarea.form-control {
 }
 
 .input-group:focus-within {
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.11);
+  box-shadow: 0 0 0 3px rgba(53, 79, 64, 0.12);
 }
 
 .input-group:focus-within .form-control,
 .input-group:focus-within .input-group-text {
-  border-color: var(--border-focus);
+  border-color: var(--primary);
 }
 
 .input-group .form-control:focus {
@@ -179,14 +180,14 @@ textarea.form-control {
 /* Password visibility buttons */
 
 .input-group .btn {
-  min-height: 48px;
-  border-color: var(--gray-200);
-  background: var(--white);
-  color: var(--gray-500);
+  min-height: 46px;
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
 }
 
 .input-group .btn:hover {
-  background: var(--gray-50);
+  background: #f3f4ef;
   color: var(--primary);
 }
 
@@ -196,7 +197,7 @@ textarea.form-control {
 
 .form-check {
   min-height: 1.5rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.7rem;
 }
 
 .form-check-input {
@@ -213,14 +214,14 @@ textarea.form-control {
 }
 
 .form-check-input:focus {
-  border-color: var(--border-focus);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(53, 79, 64, 0.12);
 }
 
 .form-check-label {
   padding-left: 4px;
-  color: var(--gray-600);
-  font-size: 0.88rem;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
   cursor: pointer;
 }
 
@@ -236,7 +237,7 @@ textarea.form-control {
 .form-control.is-invalid:focus,
 .form-select.is-invalid:focus {
   border-color: var(--danger);
-  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.09);
+  box-shadow: 0 0 0 3px rgba(184, 75, 70, 0.1);
 }
 
 .form-control.is-valid,
@@ -247,7 +248,7 @@ textarea.form-control {
 .invalid-feedback,
 .valid-feedback {
   margin-top: 6px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 .invalid-feedback {
@@ -266,7 +267,7 @@ textarea.form-control {
   display: block;
   margin-top: 6px;
   color: var(--text-secondary);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.55;
 }
 
@@ -277,13 +278,13 @@ textarea.form-control {
 .card.shadow-lg {
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  background: var(--white);
-  box-shadow: var(--shadow-lg) !important;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow) !important;
 }
 
 .card.shadow-lg .card-body {
-  padding: 36px;
+  padding: 32px;
 }
 
 /* ==============================
@@ -291,15 +292,15 @@ textarea.form-control {
 ============================== */
 
 form .btn {
-  min-height: 46px;
+  min-height: 44px;
 }
 
 form .btn-primary {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 form .btn-primary:focus-visible {
-  outline: 3px solid rgba(99, 102, 241, 0.3);
+  outline: 3px solid rgba(53, 79, 64, 0.25);
   outline-offset: 3px;
 }
 
@@ -310,8 +311,8 @@ form .btn-primary:focus-visible {
 @media (max-width: 767.98px) {
   .form-control,
   .form-select {
-    min-height: 46px;
-    font-size: 0.9rem;
+    min-height: 44px;
+    font-size: 0.875rem;
   }
 
   .card.shadow-lg {
@@ -326,5 +327,19 @@ form .btn-primary:focus-visible {
 @media (max-width: 420px) {
   .card.shadow-lg .card-body {
     padding: 20px;
+  }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .form-control,
+  .form-select,
+  .input-group,
+  .form-control:focus,
+  .form-select:focus {
+    transition: none;
   }
 }

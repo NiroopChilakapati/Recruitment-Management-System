@@ -31,6 +31,22 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
     }
 
+@ExceptionHandler(CandidateDeletionConflictException.class)
+public ResponseEntity<ErrorResponse> handleCandidateDeletionConflict(
+        CandidateDeletionConflictException ex,
+        HttpServletRequest request) {
+
+    ErrorResponse error = new ErrorResponse(
+            LocalDateTime.now(),
+            HttpStatus.CONFLICT.value(),
+            "Conflict",
+            ex.getMessage(),
+            request.getRequestURI());
+
+    return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+}
+
+
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<ErrorResponse> handleBadRequestException(
             BadRequestException ex,
@@ -85,6 +101,7 @@ public class GlobalExceptionHandler {
                 "Internal Server Error",
                 ex.getMessage(),
                 request.getRequestURI());
+        
 
         return new ResponseEntity<>(error,
                 HttpStatus.INTERNAL_SERVER_ERROR);

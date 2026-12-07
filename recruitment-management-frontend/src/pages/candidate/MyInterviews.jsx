@@ -13,8 +13,10 @@ function MyInterviews() {
   }, []);
 
   useEffect(() => {
+    const searchTerm = search.trim().toLowerCase();
+
     const filtered = interviews.filter((interview) =>
-      interview.jobTitle.toLowerCase().includes(search.toLowerCase()),
+      (interview.jobTitle || "").toLowerCase().includes(searchTerm),
     );
 
     setFilteredInterviews(filtered);
@@ -33,25 +35,31 @@ function MyInterviews() {
         },
       );
 
-      setInterviews(response.data);
-      setFilteredInterviews(response.data);
+      const interviewData = Array.isArray(response.data) ? response.data : [];
+
+      setInterviews(interviewData);
+      setFilteredInterviews(interviewData);
     } catch (error) {
-      console.error(error);
+      console.error("Error fetching interviews:", error);
     } finally {
       setLoading(false);
     }
   };
 
+  // Loading state
   if (loading) {
     return (
       <div className="container py-5 text-center">
-        <div className="spinner-border text-primary"></div>
+        <div className="spinner-border text-primary" role="status">
+          <span className="visually-hidden">Loading interviews...</span>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="container py-4">
+      {/* Page heading */}
       <div className="mb-4">
         <h2 className="fw-bold">My Interviews</h2>
 
@@ -60,29 +68,43 @@ function MyInterviews() {
         </p>
       </div>
 
-      <div className="row mb-3">
-        <div className="col-md-4">
-          <input
-            type="text"
-            className="form-control"
-            placeholder="Search by Job Title..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+      {/* Search bar - displayed only when interviews exist */}
+      {interviews.length > 0 && (
+        <div className="row mb-4">
+          <div className="col-md-6 col-lg-5">
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Search by Job Title..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
         </div>
-      </div>
+      )}
 
-      {filteredInterviews.length === 0 ? (
-        <div className="alert alert-info">No interviews scheduled.</div>
+      {/* Empty state - no interviews */}
+      {interviews.length === 0 ? (
+        <div className="alert alert-info">
+          <i className="bi bi-calendar-x me-2"></i>
+          No interviews scheduled yet.
+        </div>
+      ) : filteredInterviews.length === 0 ? (
+        /* Empty state - search returned no results */
+        <div className="alert alert-info">
+          <i className="bi bi-search me-2"></i>
+          No interviews match your search.
+        </div>
       ) : (
+        /* Interview table */
         <div className="table-responsive">
           <table className="table table-bordered table-hover align-middle">
             <thead className="table-dark">
               <tr>
                 <th>ID</th>
                 <th>Job</th>
-                <th>Date & Time</th>
-                <th>Mode</th>
+                <th>Date &amp; Time</th>
+                <th>Meeting</th>
                 <th>Interviewer</th>
                 <th>Status</th>
                 <th>Feedback</th>

@@ -31,7 +31,9 @@ const getActiveJobs = async () => {
 };
 
 const getJobsByLocation = async (location) => {
-  const response = await axios.get(`/jobs/location/${location}`);
+  const response = await axios.get(
+    `/jobs/location/${encodeURIComponent(location)}`,
+  );
   return response.data;
 };
 

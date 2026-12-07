@@ -1,5 +1,5 @@
 /* ==============================
-   PREMIUM TABLE
+   TABLE BASE
 ============================== */
 
 .table {
@@ -8,38 +8,41 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
   color: var(--text-primary);
   vertical-align: middle;
 }
 
-/* Table header */
+/* ==============================
+   TABLE HEADER
+============================== */
 
 .table thead {
-  background: var(--gray-50);
-  color: var(--gray-600);
+  background: #f3f4ef;
+  color: var(--text-secondary);
 }
 
 .table thead th {
-  padding: 16px 20px;
+  padding: 15px 19px;
   border: none;
   border-bottom: 1px solid var(--border);
-  background: var(--gray-50);
-  color: var(--gray-600);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.045em;
+  background: #f3f4ef;
+  color: #626b60;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-/* Table body */
+/* ==============================
+   TABLE BODY
+============================== */
 
 .table tbody td {
-  padding: 17px 20px;
+  padding: 16px 19px;
   border-bottom: 1px solid var(--border-light);
-  color: var(--gray-700);
-  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
   vertical-align: middle;
 }
 
@@ -49,7 +52,7 @@
 }
 
 .table tbody tr:hover {
-  background: #f8faff;
+  background: #f7f8f4;
 }
 
 .table tbody tr:hover td {
@@ -60,51 +63,71 @@
   border-bottom: none;
 }
 
-/* First column */
+/* ==============================
+   FIRST COLUMN
+============================== */
 
 .table tbody td:first-child {
   color: var(--text-primary);
   font-weight: 600;
 }
 
-/* Links inside tables */
+/* ==============================
+   TABLE LINKS
+============================== */
 
 .table tbody td a {
   color: var(--primary);
   font-weight: 600;
   text-decoration: none;
+  transition: color var(--transition-fast);
 }
 
 .table tbody td a:hover {
   color: var(--primary-dark);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Action buttons */
+/* ==============================
+   ACTION BUTTONS
+============================== */
 
 .table .btn {
-  min-height: 34px;
+  min-height: 33px;
   margin: 2px;
-  padding: 6px 11px;
-  border-radius: 7px;
-  font-size: 0.8rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
   font-weight: 600;
+  box-shadow: none;
 }
 
-/* Status badges */
+.table .btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ==============================
+   STATUS BADGES
+============================== */
 
 .table .badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 10px;
+  min-height: 24px;
+  padding: 5px 9px;
   border-radius: var(--radius-full);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
-/* Responsive table wrapper */
+/* ==============================
+   RESPONSIVE TABLE WRAPPER
+============================== */
 
 .table-responsive {
   overflow-x: auto;
@@ -121,39 +144,58 @@
   box-shadow: none;
 }
 
-/* Empty table state */
+/* ==============================
+   EMPTY TABLE STATE
+============================== */
 
 .table tbody td[colspan] {
-  padding: 36px 20px;
+  padding: 38px 20px;
   color: var(--text-secondary);
+  font-size: 0.875rem;
   text-align: center;
 }
 
-/* Striped tables */
+/* ==============================
+   STRIPED TABLES
+============================== */
 
 .table-striped > tbody > tr:nth-of-type(odd) > * {
-  background-color: #fbfcfe;
+  background-color: #fafaf7;
 }
 
 .table-striped > tbody > tr:hover > * {
-  background-color: #f1f5ff;
+  background-color: #f1f3ed;
 }
 
-/* Small screens */
+/* ==============================
+   SMALL SCREENS
+============================== */
 
 @media (max-width: 767.98px) {
   .table thead th {
     padding: 13px 15px;
-    font-size: 0.72rem;
+    font-size: 0.69rem;
   }
 
   .table tbody td {
-    padding: 14px 15px;
-    font-size: 0.85rem;
+    padding: 13px 15px;
+    font-size: 0.83rem;
   }
 
   .table .btn {
-    padding: 6px 9px;
-    font-size: 0.76rem;
+    min-height: 31px;
+    padding: 5px 8px;
+    font-size: 0.74rem;
+  }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .table tbody tr,
+  .table tbody td a {
+    transition: none;
   }
 }

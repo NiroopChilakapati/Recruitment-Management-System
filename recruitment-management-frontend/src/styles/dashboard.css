@@ -18,37 +18,40 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 28px;
+  padding: 26px;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   transition:
-    transform var(--transition),
+    border-color var(--transition),
     box-shadow var(--transition),
-    border-color var(--transition);
+    transform var(--transition);
 }
 
 .dashboard-card::before {
   position: absolute;
   top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--primary), #8b5cf6);
+  left: 26px;
+  width: 32px;
+  height: 2px;
+  background: var(--primary);
   content: "";
   opacity: 0;
-  transition: opacity var(--transition);
+  transition:
+    width var(--transition),
+    opacity var(--transition);
 }
 
 .dashboard-card:hover {
-  transform: translateY(-5px);
-  border-color: #dbe3ff;
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  border-color: #cbd5ca;
+  box-shadow: var(--shadow);
 }
 
 .dashboard-card:hover::before {
+  width: 48px;
   opacity: 1;
 }
 
@@ -60,24 +63,24 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 62px;
-  height: 62px;
-  margin-bottom: 24px;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 22px;
   flex-shrink: 0;
-  border: 1px solid rgba(99, 102, 241, 0.1);
-  border-radius: 17px;
-  background: linear-gradient(145deg, var(--primary-light), #f5f3ff);
+  border: 1px solid #e1e8df;
+  border-radius: 12px;
+  background: #edf1eb;
   color: var(--primary);
-  font-size: 27px;
+  font-size: 22px;
   transition:
-    transform var(--transition),
     background var(--transition),
-    color var(--transition);
+    color var(--transition),
+    border-color var(--transition);
 }
 
 .dashboard-card:hover .dashboard-icon {
-  transform: translateY(-2px);
-  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  border-color: var(--primary);
+  background: var(--primary);
   color: var(--white);
 }
 
@@ -86,21 +89,21 @@
 ============================== */
 
 .dashboard-title {
-  margin-bottom: 11px;
+  margin-bottom: 9px;
   color: var(--text-primary);
   font-family: var(--font-heading);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.08rem;
+  font-weight: 650;
   line-height: 1.4;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .dashboard-description {
   flex-grow: 1;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   color: var(--text-secondary);
-  font-size: 0.91rem;
-  line-height: 1.75;
+  font-size: 0.9rem;
+  line-height: 1.7;
 }
 
 /* ==============================
@@ -110,11 +113,11 @@
 .dashboard-action {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   align-self: flex-start;
   color: var(--primary);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   text-decoration: none;
   transition:
     color var(--transition-fast),
@@ -122,12 +125,12 @@
 }
 
 .dashboard-action:hover {
-  gap: 12px;
+  gap: 10px;
   color: var(--primary-dark);
 }
 
 .dashboard-action i {
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 /* ==============================
@@ -149,7 +152,7 @@
   box-shadow: var(--shadow);
 }
 
-/* Keep content cards stable when hovered */
+/* Keep regular content cards stable */
 .card:not(.dashboard-card):hover {
   transform: none;
 }
@@ -159,7 +162,7 @@
 ============================== */
 
 .card-header {
-  padding: 20px 24px;
+  padding: 18px 22px;
   border-bottom: 1px solid var(--border-light);
   background: var(--surface);
 }
@@ -167,8 +170,8 @@
 .card-header h5 {
   margin: 0;
   color: var(--text-primary);
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.98rem;
+  font-weight: 650;
   letter-spacing: -0.015em;
 }
 
@@ -177,7 +180,7 @@
 ============================== */
 
 .card-body {
-  padding: 24px;
+  padding: 22px;
 }
 
 /* ==============================
@@ -196,29 +199,33 @@
 
 @media (max-width: 767.98px) {
   .dashboard-container {
-    padding: 20px 16px;
+    padding: 22px 16px;
   }
 
   .dashboard-card {
-    padding: 22px;
+    padding: 21px;
     border-radius: var(--radius);
   }
 
+  .dashboard-card::before {
+    left: 21px;
+  }
+
   .dashboard-icon {
-    width: 54px;
-    height: 54px;
-    margin-bottom: 19px;
-    border-radius: 14px;
-    font-size: 24px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    font-size: 21px;
   }
 
   .dashboard-title {
-    font-size: 1.08rem;
+    font-size: 1.02rem;
   }
 
   .dashboard-description {
-    margin-bottom: 20px;
-    font-size: 0.88rem;
+    margin-bottom: 18px;
+    font-size: 0.875rem;
   }
 
   .card-header {
@@ -230,11 +237,19 @@
   }
 }
 
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
 @media (prefers-reduced-motion: reduce) {
   .dashboard-card,
   .dashboard-icon,
   .dashboard-action,
   .card {
     transition: none;
+  }
+
+  .dashboard-card:hover {
+    transform: none;
   }
 }

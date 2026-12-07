@@ -30,7 +30,6 @@ function Register() {
       await authService.register(formData);
 
       alert("Registration Successful");
-
       navigate("/login", { replace: true });
     } catch (error) {
       console.log(error.response?.data);
@@ -48,10 +47,11 @@ function Register() {
                 <i
                   className="bi bi-person-plus-fill"
                   style={{
-                    fontSize: "70px",
-                    color: "#2563EB",
+                    fontSize: "64px",
+                    color: "var(--primary)",
                   }}
-                ></i>
+                  aria-hidden="true"
+                />
 
                 <h2 className="fw-bold mt-3">Create Your Account</h2>
 
@@ -61,14 +61,17 @@ function Register() {
               <form onSubmit={handleSubmit}>
                 <div className="row">
                   <div className="col-md-6 mb-3">
-                    <label className="form-label">First Name</label>
+                    <label className="form-label" htmlFor="firstName">
+                      First Name
+                    </label>
 
                     <div className="input-group">
                       <span className="input-group-text">
-                        <i className="bi bi-person"></i>
+                        <i className="bi bi-person" aria-hidden="true" />
                       </span>
 
                       <input
+                        id="firstName"
                         type="text"
                         name="firstName"
                         className="form-control"
@@ -81,14 +84,17 @@ function Register() {
                   </div>
 
                   <div className="col-md-6 mb-3">
-                    <label className="form-label">Last Name</label>
+                    <label className="form-label" htmlFor="lastName">
+                      Last Name
+                    </label>
 
                     <div className="input-group">
                       <span className="input-group-text">
-                        <i className="bi bi-person"></i>
+                        <i className="bi bi-person" aria-hidden="true" />
                       </span>
 
                       <input
+                        id="lastName"
                         type="text"
                         name="lastName"
                         className="form-control"
@@ -102,14 +108,17 @@ function Register() {
                 </div>
 
                 <div className="mb-3">
-                  <label className="form-label">Email Address</label>
+                  <label className="form-label" htmlFor="email">
+                    Email Address
+                  </label>
 
                   <div className="input-group">
                     <span className="input-group-text">
-                      <i className="bi bi-envelope-fill"></i>
+                      <i className="bi bi-envelope-fill" aria-hidden="true" />
                     </span>
 
                     <input
+                      id="email"
                       type="email"
                       name="email"
                       className="form-control"
@@ -122,14 +131,17 @@ function Register() {
                 </div>
 
                 <div className="mb-3">
-                  <label className="form-label">Password</label>
+                  <label className="form-label" htmlFor="password">
+                    Password
+                  </label>
 
                   <div className="input-group">
                     <span className="input-group-text">
-                      <i className="bi bi-lock-fill"></i>
+                      <i className="bi bi-lock-fill" aria-hidden="true" />
                     </span>
 
                     <input
+                      id="password"
                       type={showPassword ? "text" : "password"}
                       name="password"
                       className="form-control"
@@ -142,27 +154,34 @@ function Register() {
                     <button
                       type="button"
                       className="btn btn-outline-secondary"
-                      onClick={() => setShowPassword(!showPassword)}
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={
+                        showPassword ? "Hide password" : "Show password"
+                      }
                     >
                       <i
                         className={
                           showPassword ? "bi bi-eye-slash" : "bi bi-eye"
                         }
-                      ></i>
+                        aria-hidden="true"
+                      />
                     </button>
                   </div>
                 </div>
 
                 <div className="mb-4">
-                  <label className="form-label">Phone Number</label>
+                  <label className="form-label" htmlFor="phoneNumber">
+                    Phone Number
+                  </label>
 
                   <div className="input-group">
                     <span className="input-group-text">
-                      <i className="bi bi-telephone-fill"></i>
+                      <i className="bi bi-telephone-fill" aria-hidden="true" />
                     </span>
 
                     <input
-                      type="text"
+                      id="phoneNumber"
+                      type="tel"
                       name="phoneNumber"
                       className="form-control"
                       placeholder="Enter phone number"
@@ -173,8 +192,11 @@ function Register() {
                   </div>
                 </div>
 
-                <button type="submit" className="btn btn-success w-100">
-                  <i className="bi bi-person-check-fill me-2"></i>
+                <button type="submit" className="btn btn-primary w-100">
+                  <i
+                    className="bi bi-person-check-fill me-2"
+                    aria-hidden="true"
+                  />
                   Register
                 </button>
               </form>

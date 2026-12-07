@@ -72,9 +72,9 @@ function AdminDashboard() {
 
         <DashboardCard
           title="Candidates"
-          description="Manage candidate profiles."
+          description="View, block, unblock and manage candidate profiles."
           icon="bi-people-fill"
-          to="/candidate/my-profile"
+          to="/admin/candidates"
         />
 
         <DashboardCard

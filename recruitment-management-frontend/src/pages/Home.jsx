@@ -1,188 +1,339 @@
 import { Link } from "react-router-dom";
 
+const features = [
+  {
+    icon: "bi-building",
+    number: "01",
+    title: "Company management",
+    description:
+      "Keep company details and recruiter information organized in one central workspace.",
+  },
+  {
+    icon: "bi-briefcase",
+    number: "02",
+    title: "Job management",
+    description:
+      "Create job postings, manage open positions and keep role requirements up to date.",
+  },
+  {
+    icon: "bi-file-earmark-text",
+    number: "03",
+    title: "Application tracking",
+    description:
+      "Track candidate applications and follow progress through each hiring stage.",
+  },
+  {
+    icon: "bi-calendar2-check",
+    number: "04",
+    title: "Interview scheduling",
+    description:
+      "Coordinate interviews and keep the recruitment process moving forward.",
+  },
+  {
+    icon: "bi-send",
+    number: "05",
+    title: "Offer management",
+    description:
+      "Organize candidate offers and manage the final steps of the hiring process.",
+  },
+  {
+    icon: "bi-shield-check",
+    number: "06",
+    title: "Role-based access",
+    description:
+      "Keep access structured with role-based permissions and secure authentication.",
+  },
+];
+
 function Home() {
   return (
-    <>
-      {/* Hero Section */}
-      <section className="hero">
+    <main className="home-page">
+      {/* Hero */}
+      <section className="home-hero">
         <div className="container">
-          <div className="row align-items-center">
+          <div className="row align-items-center home-hero-row">
             <div className="col-lg-6">
-              <h1>
-                Recruitment
-                <br />
-                Management
-                <br />
-                System
-              </h1>
+              <div className="home-hero-copy">
+                <div className="home-eyebrow">
+                  <span className="home-eyebrow-line" />
+                  RECRUITMENT MANAGEMENT
+                </div>
 
-              <p className="mt-4">
-                Streamline hiring with one powerful platform. Manage companies,
-                jobs, applications, interviews and offers efficiently.
-              </p>
+                <h1>
+                  A clearer way
+                  <br />
+                  to <span>build your team.</span>
+                </h1>
 
-              <div className="hero-btn">
-                <Link to="/register" className="btn btn-primary btn-lg me-3">
-                  <i className="bi bi-person-plus-fill me-2"></i>
-                  Get Started
-                </Link>
+                <p className="home-hero-description">
+                  Bring jobs, candidates, applications and interviews into one
+                  organized workspace. Spend less time managing the process and
+                  more time finding the right people.
+                </p>
 
-                <Link to="/login" className="btn btn-outline-primary btn-lg">
-                  <i className="bi bi-box-arrow-in-right me-2"></i>
-                  Login
-                </Link>
+                <div className="home-actions">
+                  <Link
+                    to="/register"
+                    className="home-button home-button-primary"
+                  >
+                    Get started
+                    <i className="bi bi-arrow-up-right" />
+                  </Link>
+
+                  <Link
+                    to="/login"
+                    className="home-button home-button-secondary"
+                  >
+                    Sign in
+                  </Link>
+                </div>
+
+                <div className="home-hero-note">
+                  <i className="bi bi-shield-check" />
+                  One connected workspace for your hiring process
+                </div>
               </div>
             </div>
 
-            <div className="col-lg-6 text-center">
-              <i
-                className="bi bi-people-fill"
-                style={{
-                  fontSize: "250px",
-                  color: "#2563EB",
-                }}
-              ></i>
+            <div className="col-lg-6">
+              <div className="home-product">
+                <div className="home-product-topbar">
+                  <div className="home-product-brand">
+                    <span className="home-product-mark">
+                      <i className="bi bi-briefcase-fill" />
+                    </span>
+                    <span>Workspace</span>
+                  </div>
+                  <span className="home-product-context">
+                    RECRUITMENT OVERVIEW
+                  </span>
+                </div>
+
+                <div className="home-product-heading">
+                  <div>
+                    <span className="home-product-kicker">YOUR WORKSPACE</span>
+                    <h2>Hiring overview</h2>
+                  </div>
+                  <span className="home-product-period">All activity</span>
+                </div>
+
+                <div className="home-workflow">
+                  <div className="home-workflow-item">
+                    <span className="home-workflow-icon">
+                      <i className="bi bi-briefcase" />
+                    </span>
+                    <span>
+                      <strong>Jobs</strong>
+                      <small>Manage positions</small>
+                    </span>
+                    <i className="bi bi-chevron-right" />
+                  </div>
+
+                  <div className="home-workflow-item">
+                    <span className="home-workflow-icon">
+                      <i className="bi bi-people" />
+                    </span>
+                    <span>
+                      <strong>Candidates</strong>
+                      <small>Review profiles</small>
+                    </span>
+                    <i className="bi bi-chevron-right" />
+                  </div>
+
+                  <div className="home-workflow-item">
+                    <span className="home-workflow-icon">
+                      <i className="bi bi-file-earmark-check" />
+                    </span>
+                    <span>
+                      <strong>Applications</strong>
+                      <small>Track progress</small>
+                    </span>
+                    <i className="bi bi-chevron-right" />
+                  </div>
+
+                  <div className="home-workflow-item">
+                    <span className="home-workflow-icon">
+                      <i className="bi bi-calendar2-event" />
+                    </span>
+                    <span>
+                      <strong>Interviews</strong>
+                      <small>Coordinate schedules</small>
+                    </span>
+                    <i className="bi bi-chevron-right" />
+                  </div>
+
+                  <div className="home-workflow-item">
+                    <span className="home-workflow-icon">
+                      <i className="bi bi-send" />
+                    </span>
+                    <span>
+                      <strong>Offers</strong>
+                      <small>Manage decisions</small>
+                    </span>
+                    <i className="bi bi-chevron-right" />
+                  </div>
+                </div>
+
+                <div className="home-product-footer">
+                  <span className="home-status-dot" />
+                  <span>Everything connected in one place</span>
+                  <i className="bi bi-arrow-up-right" />
+                </div>
+              </div>
+
+              <div className="home-product-caption">
+                <span>01</span>
+                <span>THE RECRUITMENT WORKSPACE</span>
+                <span className="home-caption-rule" />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Statistics */}
-
-      <section className="py-5">
+      {/* Platform overview */}
+      <section className="home-overview">
         <div className="container">
-          <div className="stats">
-            <div className="row text-center">
-              <div className="col-md-3">
-                <div className="stat-number">150+</div>
-                <p>Companies</p>
-              </div>
+          <div className="home-overview-inner">
+            <div>
+              <span className="home-section-label">ONE CONNECTED PROCESS</span>
+              <h2>From opening a role to making an offer.</h2>
+            </div>
 
-              <div className="col-md-3">
-                <div className="stat-number">300+</div>
-                <p>Jobs</p>
-              </div>
+            <p>
+              Keep every part of recruitment connected. Manage the details,
+              follow candidate progress and bring structure to your hiring
+              workflow.
+            </p>
+          </div>
 
-              <div className="col-md-3">
-                <div className="stat-number">1000+</div>
-                <p>Candidates</p>
-              </div>
-
-              <div className="col-md-3">
-                <div className="stat-number">98%</div>
-                <p>Hiring Success</p>
-              </div>
+          <div className="home-process">
+            <div className="home-process-step">
+              <span>01</span>
+              <strong>Publish a job</strong>
+              <small>Define the role and requirements</small>
+            </div>
+            <div className="home-process-divider">
+              <i className="bi bi-arrow-right" />
+            </div>
+            <div className="home-process-step">
+              <span>02</span>
+              <strong>Review candidates</strong>
+              <small>Manage incoming applications</small>
+            </div>
+            <div className="home-process-divider">
+              <i className="bi bi-arrow-right" />
+            </div>
+            <div className="home-process-step">
+              <span>03</span>
+              <strong>Schedule interviews</strong>
+              <small>Coordinate the next steps</small>
+            </div>
+            <div className="home-process-divider">
+              <i className="bi bi-arrow-right" />
+            </div>
+            <div className="home-process-step">
+              <span>04</span>
+              <strong>Make an offer</strong>
+              <small>Move towards the final decision</small>
             </div>
           </div>
         </div>
       </section>
 
       {/* Features */}
-
-      <section className="py-5">
+      <section className="home-features">
         <div className="container">
-          <h2 className="text-center fw-bold mb-5">Why Choose RMS?</h2>
-
-          <div className="row g-4">
-            <div className="col-md-4">
-              <div className="feature-card">
-                <i className="bi bi-building feature-icon"></i>
-
-                <h4>Company Management</h4>
-
-                <p>
-                  Organize companies and recruiters with an easy-to-use
-                  interface.
-                </p>
-              </div>
+          <div className="home-section-heading">
+            <div>
+              <span className="home-section-label">PLATFORM CAPABILITIES</span>
+              <h2>Everything your hiring workflow needs.</h2>
             </div>
+            <p>
+              Practical tools to organize recruitment activities and keep your
+              team aligned throughout the process.
+            </p>
+          </div>
 
-            <div className="col-md-4">
-              <div className="feature-card">
-                <i className="bi bi-briefcase-fill feature-icon"></i>
+          <div className="row g-0 home-feature-grid">
+            {features.map((feature) => (
+              <div className="col-md-6 col-lg-4" key={feature.number}>
+                <article className="home-feature">
+                  <div className="home-feature-top">
+                    <span className="home-feature-icon">
+                      <i className={`bi ${feature.icon}`} />
+                    </span>
+                    <span className="home-feature-number">
+                      {feature.number}
+                    </span>
+                  </div>
 
-                <h4>Job Management</h4>
-
-                <p>Post jobs, manage vacancies and monitor hiring progress.</p>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.description}</p>
+                </article>
               </div>
-            </div>
-
-            <div className="col-md-4">
-              <div className="feature-card">
-                <i className="bi bi-file-earmark-text-fill feature-icon"></i>
-
-                <h4>Applications</h4>
-
-                <p>
-                  Track every application from submission to final selection.
-                </p>
-              </div>
-            </div>
-
-            <div className="col-md-4">
-              <div className="feature-card">
-                <i className="bi bi-camera-video-fill feature-icon"></i>
-
-                <h4>Interviews</h4>
-
-                <p>Schedule interviews and keep every candidate informed.</p>
-              </div>
-            </div>
-
-            <div className="col-md-4">
-              <div className="feature-card">
-                <i className="bi bi-gift-fill feature-icon"></i>
-
-                <h4>Offer Management</h4>
-
-                <p>
-                  Create, send and track offers with a streamlined workflow.
-                </p>
-              </div>
-            </div>
-
-            <div className="col-md-4">
-              <div className="feature-card">
-                <i className="bi bi-shield-lock-fill feature-icon"></i>
-
-                <h4>Secure Authentication</h4>
-
-                <p>
-                  Role-based access with JWT authentication for enhanced
-                  security.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
+      {/* Call to action */}
+      <section className="home-final-cta">
+        <div className="container">
+          <div className="home-final-cta-inner">
+            <div>
+              <span className="home-section-label">GET STARTED WITH RMS</span>
+              <h2>Make recruitment easier to manage.</h2>
+              <p>
+                Bring your hiring activities together in one organized
+                workspace.
+              </p>
+            </div>
 
-      <section className="py-5">
-        <div className="container text-center">
-          <h2 className="fw-bold">Ready to streamline recruitment?</h2>
-
-          <p className="text-muted mb-4">
-            Join RMS and simplify your hiring process today.
-          </p>
-
-          <Link to="/register" className="btn btn-primary btn-lg">
-            Get Started
-          </Link>
+            <Link to="/register" className="home-button home-button-light">
+              Create your account
+              <i className="bi bi-arrow-up-right" />
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Footer */}
-
-      <footer className="footer text-center">
+      <footer className="home-footer">
         <div className="container">
-          <h5>Recruitment Management System</h5>
+          <div className="home-footer-main">
+            <div className="home-footer-brand">
+              <Link to="/" className="home-footer-logo">
+                <i className="bi bi-briefcase-fill" />
+                RMS
+              </Link>
+              <p>
+                A centralized recruitment management platform for a more
+                organized hiring process.
+              </p>
+            </div>
 
-          <p className="mb-0">© 2026 RMS. All Rights Reserved.</p>
+            <div className="home-footer-links">
+              <span>PLATFORM</span>
+              <Link to="/">Home</Link>
+              <Link to="/login">Sign in</Link>
+              <Link to="/register">Create account</Link>
+            </div>
+
+            <div className="home-footer-links">
+              <span>YOUR WORKSPACE</span>
+              <Link to="/login">Access your account</Link>
+              <Link to="/register">Get started with RMS</Link>
+            </div>
+          </div>
+
+          <div className="home-footer-bottom">
+            <span>© 2026 Recruitment Management System.</span>
+            <span>Recruitment, organized.</span>
+          </div>
         </div>
       </footer>
-    </>
+    </main>
   );
 }
 
