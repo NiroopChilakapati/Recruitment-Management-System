@@ -1,13 +1,12 @@
 import axios from "axios";
 
 const axiosInstance = axios.create({
-  baseURL: "http://localhost:8080/api",
+  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api",
   headers: {
     "Content-Type": "application/json",
   },
 });
 
-// Attach JWT token to every API request
 axiosInstance.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("token");
@@ -21,14 +20,12 @@ axiosInstance.interceptors.request.use(
   (error) => Promise.reject(error),
 );
 
-// Handle API responses
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
       const requestUrl = error.config?.url || "";
 
-      // Login and registration should not trigger redirects
       if (
         !requestUrl.includes("/auth/login") &&
         !requestUrl.includes("/auth/register")
