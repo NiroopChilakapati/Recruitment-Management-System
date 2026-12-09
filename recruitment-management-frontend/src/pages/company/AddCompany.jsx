@@ -41,7 +41,7 @@ function AddCompany() {
 
       alert("Company created successfully.");
 
-      navigate("/companies", { replace: true });
+      window.location.href = "/companies";
     } catch (error) {
       console.error("Error creating company:", error);
 

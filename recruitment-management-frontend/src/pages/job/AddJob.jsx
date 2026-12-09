@@ -85,10 +85,7 @@ function AddJob() {
 
     const payload = {
       ...job,
-      // Experience remains a STRING.
-      // Examples: "0-2 years", "3-5 years", "Fresher"
       experienceRequired: job.experienceRequired.trim(),
-
       salary: job.salary === "" ? null : Number(job.salary),
       vacancies: Number(job.vacancies),
       companyId: Number(job.companyId),
@@ -102,7 +99,7 @@ function AddJob() {
       setSuccess("Job created successfully!");
 
       setTimeout(() => {
-        navigate("/admin/jobs");
+        navigate("/jobs", { replace: true });
       }, 1000);
     } catch (err) {
       console.error("Job creation failed:", err);
@@ -142,7 +139,7 @@ function AddJob() {
         <button
           type="button"
           className="btn btn-outline-secondary"
-          onClick={() => navigate("/admin/jobs")}
+          onClick={() => navigate("/jobs")}
           disabled={saving}
         >
           <i className="bi bi-arrow-left me-2"></i>
@@ -252,6 +249,7 @@ function AddJob() {
                   placeholder="e.g. Java, Spring Boot, MySQL, REST APIs"
                   value={job.requiredSkills}
                   onChange={handleChange}
+                  maxLength={5000}
                 />
               </div>
             </div>
@@ -334,7 +332,7 @@ function AddJob() {
                   <option value="PART_TIME">Part Time</option>
                   <option value="CONTRACT">Contract</option>
                   <option value="INTERNSHIP">Internship</option>
-                  <option value="REMOTE">Remote</option>
+                  <option value="FREELANCE">Freelance</option>
                 </select>
               </div>
 
@@ -424,7 +422,7 @@ function AddJob() {
               <button
                 type="button"
                 className="btn btn-outline-danger px-4"
-                onClick={() => navigate("/admin/jobs")}
+                onClick={() => navigate("/jobs")}
                 disabled={saving}
               >
                 Cancel
