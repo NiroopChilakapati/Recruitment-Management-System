@@ -38,11 +38,17 @@ function AddCompany() {
 
     try {
       await companyService.createCompany(company);
+
       alert("Company created successfully.");
-      navigate("/admin/companies");
+
+      navigate("/companies", { replace: true });
     } catch (error) {
-      console.error(error);
-      alert("Failed to create company.");
+      console.error("Error creating company:", error);
+
+      const errorMessage =
+        error.response?.data?.message || "Failed to create company.";
+
+      alert(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -59,7 +65,7 @@ function AddCompany() {
         <button
           type="button"
           className="btn btn-outline-secondary back-button"
-          onClick={() => navigate("/admin/companies")}
+          onClick={() => navigate("/companies")}
         >
           <i className="bi bi-arrow-left me-2"></i>
           Back to Companies
@@ -85,6 +91,7 @@ function AddCompany() {
                 <span className="section-icon">
                   <i className="bi bi-info-circle"></i>
                 </span>
+
                 <div>
                   <h3>Basic Details</h3>
                   <p>Provide the company's name and industry information.</p>
@@ -96,6 +103,7 @@ function AddCompany() {
                   <label className="form-label">
                     Company Name <span className="required-mark">*</span>
                   </label>
+
                   <input
                     type="text"
                     className="form-control"
@@ -111,6 +119,7 @@ function AddCompany() {
                   <label className="form-label">
                     Industry <span className="required-mark">*</span>
                   </label>
+
                   <input
                     type="text"
                     className="form-control"
@@ -129,6 +138,7 @@ function AddCompany() {
                 <span className="section-icon">
                   <i className="bi bi-telephone"></i>
                 </span>
+
                 <div>
                   <h3>Contact Information</h3>
                   <p>Add the company's contact and location details.</p>
@@ -140,6 +150,7 @@ function AddCompany() {
                   <label className="form-label">
                     Email <span className="required-mark">*</span>
                   </label>
+
                   <input
                     type="email"
                     className="form-control"
@@ -153,6 +164,7 @@ function AddCompany() {
 
                 <div className="col-md-6">
                   <label className="form-label">Phone Number</label>
+
                   <input
                     type="tel"
                     className="form-control"
@@ -165,6 +177,7 @@ function AddCompany() {
 
                 <div className="col-md-6">
                   <label className="form-label">Website</label>
+
                   <input
                     type="url"
                     className="form-control"
@@ -177,6 +190,7 @@ function AddCompany() {
 
                 <div className="col-md-6">
                   <label className="form-label">Location</label>
+
                   <input
                     type="text"
                     className="form-control"
@@ -194,6 +208,7 @@ function AddCompany() {
                 <span className="section-icon">
                   <i className="bi bi-card-text"></i>
                 </span>
+
                 <div>
                   <h3>Additional Information</h3>
                   <p>Add a company logo and a short introduction.</p>
@@ -203,6 +218,7 @@ function AddCompany() {
               <div className="row g-4">
                 <div className="col-12">
                   <label className="form-label">Logo URL</label>
+
                   <input
                     type="url"
                     className="form-control"
@@ -215,6 +231,7 @@ function AddCompany() {
 
                 <div className="col-12">
                   <label className="form-label">Company Description</label>
+
                   <textarea
                     rows="5"
                     className="form-control"
@@ -248,7 +265,7 @@ function AddCompany() {
               <button
                 type="button"
                 className="btn btn-light cancel-button"
-                onClick={() => navigate("/admin/companies")}
+                onClick={() => navigate("/companies")}
                 disabled={loading}
               >
                 Cancel

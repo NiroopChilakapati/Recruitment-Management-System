@@ -16,20 +16,20 @@ import jakarta.validation.constraints.Size;
 public class JobRequest {
 
     @NotBlank(message = "Job title is required")
-    @Size(max = 150, message = "Job title must not exceed 150 characters")
+    @Size(max = 100, message = "Job title must not exceed 150 characters")
     private String jobTitle;
 
     @NotBlank(message = "Job description is required")
-    @Size(max = 5000, message = "Job description must not exceed 5000 characters")
+    @Size(max = 10000, message = "Job description must not exceed 5000 characters")
     private String jobDescription;
 
-    @Size(max = 1000, message = "Required skills must not exceed 1000 characters")
+    @Size(max = 5000, message = "Required skills must not exceed 1000 characters")
     private String requiredSkills;
 
     @Size(max = 50, message = "Experience must not exceed 50 characters")
     private String experienceRequired;
 
-    @DecimalMin(value = "0.0", inclusive = true, message = "Salary cannot be negative")
+    @DecimalMin(value = "50000.0", inclusive = true, message = "Salary cannot be negative")
     private BigDecimal salary;
 
     @NotBlank(message = "Location is required")

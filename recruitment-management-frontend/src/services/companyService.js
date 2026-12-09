@@ -25,10 +25,12 @@ const deleteCompany = async (id) => {
   return response.data;
 };
 
-export default {
+const companyService = {
   getAllCompanies,
   getCompanyById,
   createCompany,
   updateCompany,
   deleteCompany,
 };
+
+export default companyService;
