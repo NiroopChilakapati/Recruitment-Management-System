@@ -34,6 +34,9 @@ function AddCompany() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (loading) return;
+
     setLoading(true);
 
     try {
@@ -41,7 +44,7 @@ function AddCompany() {
 
       alert("Company created successfully.");
 
-      window.location.href = "/companies";
+      navigate("/companies", { replace: true });
     } catch (error) {
       console.error("Error creating company:", error);
 
